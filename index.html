@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12080d">
+  <title>Для Сонечки ❤️</title>
+  <style>
+    :root {
+      --bg: #10070c;
+      --panel: rgba(37, 13, 24, .88);
+      --pink: #ff6b91;
+      --rose: #d83b68;
+      --text: #fff1f5;
+      --muted: #c9aab5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      color: var(--text); background:
+        radial-gradient(ellipse at 20% 15%, rgba(116, 22, 54, .28), transparent 42%),
+        radial-gradient(ellipse at 85% 80%, rgba(82, 16, 43, .25), transparent 45%),
+        var(--bg);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    button, input { font: inherit; }
+    .ambient { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .heart {
+      position: absolute; bottom: -50px; color: rgba(255, 91, 137, .62);
+      animation: floatUp linear infinite; user-select: none;
+      filter: drop-shadow(0 0 8px rgba(255, 69, 119, .25));
+    }
+    @keyframes floatUp {
+      from { transform: translate3d(0, 0, 0) rotate(-12deg); opacity: 0; }
+      12% { opacity: .8; }
+      88% { opacity: .65; }
+      to { transform: translate3d(var(--drift), -115vh, 0) rotate(24deg); opacity: 0; }
+    }
+    .wrap {
+      position: relative; z-index: 1; min-height: 100vh; display: grid;
+      place-items: center; padding: 28px 16px;
+    }
+    .panel {
+      width: min(100%, 560px); padding: clamp(26px, 6vw, 46px);
+      border: 1px solid rgba(255, 125, 160, .22); border-radius: 26px;
+      background: var(--panel); backdrop-filter: blur(16px);
+      box-shadow: 0 22px 90px rgba(0,0,0,.42), 0 0 55px rgba(171, 31, 78, .09);
+      text-align: center; animation: appear .7s ease both;
+    }
+    @keyframes appear { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+    .eyebrow { color: #e99ab0; letter-spacing: .22em; text-transform: uppercase; font: 11px/1.5 Arial,sans-serif; }
+    h1 { font-size: clamp(30px, 7vw, 45px); font-weight: 400; line-height: 1.12; margin: 13px 0; }
+    p { color: var(--muted); line-height: 1.65; font-size: 16px; }
+    .mark { color: var(--pink); font-size: 28px; margin: 12px 0 4px; }
+    input {
+      width: 100%; margin: 18px 0 12px; padding: 16px 18px; border-radius: 14px;
+      color: var(--text); background: rgba(10,4,8,.65);
+      border: 1px solid rgba(255, 126, 160, .28); outline: none; text-align: center;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255,107,145,.12); }
+    input::placeholder { color: #97717f; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 0; border-radius: 999px; padding: 14px 25px; min-height: 50px;
+      color: #fff7fa; background: linear-gradient(135deg, #a92550, #e34e79);
+      cursor: pointer; box-shadow: 0 8px 26px rgba(190, 37, 87, .24);
+      transition: transform .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn:active { transform: translateY(0); }
+    .error { min-height: 22px; color: #ff9bb5; font: 13px Arial,sans-serif; }
+    .hidden { display: none !important; }
+    .next {
+      margin-top: 24px; padding: 10px 20px; color: #ffd3df; background: transparent;
+      border: 1px solid rgba(255,145,174,.3); border-radius: 999px; cursor: pointer;
+      letter-spacing: .12em; font: 12px Arial,sans-serif;
+    }
+    .next span { display: inline-block; margin-left: 9px; font-size: 20px; vertical-align: -2px; animation: nudge 1.4s ease-in-out infinite; }
+    @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+    .photo-layer { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .photo-float {
+      position: absolute; width: clamp(100px, 17vw, 180px); padding: 7px 7px 23px;
+      background: #f9edf0; border-radius: 4px; box-shadow: 0 10px 35px rgba(0,0,0,.45);
+      opacity: .76; animation: photoDrift var(--duration) linear infinite alternate;
+      transform: rotate(var(--rotation));
+    }
+    .photo-float img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #321421; }
+    @keyframes photoDrift {
+      from { transform: translate3d(0, 0, 0) rotate(var(--rotation)); }
+      to { transform: translate3d(var(--dx), var(--dy), 0) rotate(calc(var(--rotation) + 12deg)); }
+    }
+    .letter { text-align: left; white-space: pre-line; color: #f4dce4; line-height: 1.85; font-size: 17px; margin-top: 24px; }
+    .date-card { margin: 24px 0; padding: 18px; border-radius: 16px; background: rgba(116, 26, 57, .2); border: 1px solid rgba(255,130,162,.16); }
+    .date-card strong { display: block; color: #ffd0dc; font-size: 20px; margin-bottom: 8px; }
+    .location { color: #ffe4eb; font-size: 17px; line-height: 1.8; }
+    .location a { color: #ff9db7; text-decoration: none; border-bottom: 1px solid rgba(255,157,183,.4); }
+    .footer { margin-top: 26px; color: #8e6877; font: 11px Arial,sans-serif; letter-spacing: .08em; }
+    @media (max-width: 520px) {
+      .panel { padding: 28px 21px; }
+      .photo-float { opacity: .35; }
+      .letter { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" id="hearts" aria-hidden="true"></div>
+  <div class="photo-layer hidden" id="photos" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="panel" id="screen-name">
+      <div class="eyebrow">маленькая история для тебя</div>
+      <div class="mark">♥</div>
+      <h1>Привет!</h1>
+      <p>Прежде чем мы начнём, скажи… кто заглянул на эту маленькую страничку?</p>
+      <form id="name-form">
+        <input id="name-input" type="text" placeholder="Введи своё имя…" autocomplete="off" aria-label="Имя">
+        <div class="error" id="name-error" aria-live="polite"></div>
+        <button class="btn" type="submit">Это я <span>♥</span></button>
+      </form>
+      <div class="footer">СДЕЛАНО С ЛЮБОВЬЮ</div>
+    </section>
+
+    <section class="panel hidden" id="screen-date">
+      <div class="eyebrow">проверим одну важную дату</div>
+      <div class="mark">♡</div>
+      <h1>Помнишь этот день?</h1>
+      <p>Когда началась наша с тобой история?</p>
+      <form id="date-form">
+        <input id="date-input" type="text" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" aria-label="Дата начала отношений">
+        <div class="error" id="date-error" aria-live="polite"></div>
+        <button class="btn" type="submit">Проверить дату</button>
+      </form>
+    </section>
+
+    <section class="panel hidden" id="screen-correct">
+      <div class="eyebrow">ну конечно, ты помнишь</div>
+      <div class="mark">♥</div>
+      <h1>Правильно, Сонечка!</h1>
+      <p>26 декабря 2023 года началась наша история.</p>
+      <div class="date-card">
+        <strong>Сегодня у нас годовщина — 3 года!</strong>
+        И я очень рад, что все эти дни мы пишем нашу историю вместе.
+      </div>
+      <button class="next" data-next="letter">ДАЛЬШЕ <span>→</span></button>
+    </section>
+
+    <section class="panel hidden" id="screen-letter">
+      <div class="eyebrow">несколько слов от меня</div>
+      <div class="mark">♡</div>
+      <h1>Котеночек, это для тебя</h1>
+      <div class="letter" id="letter-text">Моя самая-самая милая, сегодня нам с тобой целых 3 года! 💖
+
+Это 3 года, полные веселья, счастья, радости, любви, страсти и такого интересного общения. Хочу сказать тебе огромное, огромное спасибо за то, что ты появилась в моей жизни! 🥰 Всё это время я чувствую себя невероятно счастливым человеком и стараюсь изо всех сил делать счастливой именно тебя! Ты для меня — самый главный мотиватор в моей жизни. Считаю тебя самым дорогим человечком из всех, кого я когда-либо встречал. 🌹
+
+Хочу также сказать, что ты у меня большая умничка, я вижу, как ты стараешься ради себя и ради нас. У нас бывали и недопонимания, и мини-ссорки, но самое главное - мы их решали и оставались вместе, несмотря ни на что. Я люблю тебя больше жизни и верю, что наша любовь будет жить вечно, до самой старости. 💑
+
+Поздравляю тебя с нашей годовщиной, с нашим общим праздником!!! 🎉💕</div>
+      <button class="next" data-next="final">ДАЛЬШЕ <span>→</span></button>
+    </section>
+
+    <section class="panel hidden" id="screen-final">
+      <div class="eyebrow">и это ещё не всё…</div>
+      <div class="mark">♥</div>
+      <h1>Наш маленький план</h1>
+      <p>Любимушка, приготовься. Я кое-что для нас придумал.</p>
+      <button class="btn" id="reveal-location">Открыть сюрприз <span>♥</span></button>
+      <div class="date-card hidden" id="location-card">
+        <strong>Наша первая локация</strong>
+        <div class="location">
+          <div>Время: <span id="meeting-time">26.12.2026 14:00</span></div>
+          <div>Место: <span id="meeting-place">Gdańsk, ul. Startowa 4A</span></div>
+          <div id="map-link-wrap" class="hidden"><a id="map-link" href="#" target="_blank" rel="noopener">Открыть маршрут ↗</a></div>
+        </div>
+      </div>
+      <div class="footer">ДО СКОРОЙ ВСТРЕЧИ, МОЯ ЛЮБИМАЯ</div>
+    </section>
+  </main>
+
+  <script>
+    // Разрешённые варианты имени — регистр и лишние пробелы не важны.
+    const acceptedNames = ["софия", "сонечка", "соня", "sofia"];
+    const screens = ["name", "date", "correct", "letter", "final"];
+
+    function showScreen(name) {
+      screens.forEach(id => document.getElementById(`screen-${id}`).classList.toggle("hidden", id !== name));
+    }
+
+    // Медленные сердечки с разной траекторией и длительностью.
+    const heartsLayer = document.getElementById("hearts");
+    const heartSymbols = ["♥", "♡", "❤"];
+    for (let i = 0; i < 19; i++) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${12 + Math.random() * 20}px`;
+      heart.style.animationDuration = `${22 + Math.random() * 28}s`;
+      heart.style.animationDelay = `${-Math.random() * 45}s`;
+      heart.style.setProperty("--drift", `${-70 + Math.random() * 140}px`);
+      heartsLayer.appendChild(heart);
+    }
+
+    document.getElementById("name-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const entered = document.getElementById("name-input").value.trim().toLocaleLowerCase("ru");
+      const error = document.getElementById("name-error");
+      if (acceptedNames.includes(entered)) {
+        error.textContent = "";
+        showScreen("date");
+      } else {
+        error.textContent = "Кажется, это имя не подходит. Попробуй ещё раз ❤️";
+      }
+    });
+
+    document.getElementById("date-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const raw = document.getElementById("date-input").value.trim();
+      const normalized = raw.replace(/[\/\-]/g, ".");
+      document.getElementById("date-error").textContent = "";
+      if (normalized === "26.12.2023") {
+        showScreen("correct");
+      } else {
+        document.getElementById("date-error").textContent = "Не-а, попробуй вспомнить ещё раз ❤️";
+      }
+    });
+
+    function startPhotoFloaters() {
+      const layer = document.getElementById("photos");
+      layer.classList.remove("hidden");
+      heartsLayer.classList.add("hidden");
+      // Добавь фотографии в assets/photos и укажи их имена в этом массиве.
+      const photoFiles = [
+        "assets/photos/photo01.webp",
+        "assets/photos/photo02.webp",
+        "assets/photos/photo03.webp",
+        "assets/photos/photo04.webp",
+        "assets/photos/photo05.webp",
+        "assets/photos/photo06.webp",
+        "assets/photos/photo07.webp",
+        "assets/photos/photo08.webp",
+        "assets/photos/photo09.webp",
+        "assets/photos/photo10.webp",
+        "assets/photos/photo11.webp",
+        "assets/photos/photo12.webp",
+        "assets/photos/photo13.webp",
+        "assets/photos/photo14.webp",
+        "assets/photos/photo15.webp",
+        "assets/photos/photo16.webp",
+        "assets/photos/photo17.webp",
+        "assets/photos/photo18.webp",
+        "assets/photos/photo19.webp",
+        "assets/photos/photo20.webp",
+        "assets/photos/photo21.webp",
+        "assets/photos/photo22.webp",
+        "assets/photos/photo23.webp",
+        "assets/photos/photo24.webp",
+        "assets/photos/photo25.webp",
+        "assets/photos/photo26.webp",
+        "assets/photos/photo27.webp",
+        "assets/photos/photo28.webp",
+        "assets/photos/photo29.webp",
+        "assets/photos/photo30.webp",
+        "assets/photos/photo31.webp",
+        "assets/photos/photo32.webp",
+        "assets/photos/photo33.webp",
+        "assets/photos/photo34.webp",
+        "assets/photos/photo35.webp",
+        "assets/photos/photo36.webp",
+        "assets/photos/photo37.webp",
+        "assets/photos/photo38.webp",
+        "assets/photos/photo39.webp",
+        "assets/photos/photo40.webp",
+        "assets/photos/photo41.webp",
+        "assets/photos/photo42.webp",
+        "assets/photos/photo43.webp",
+        "assets/photos/photo44.webp",
+        "assets/photos/photo45.webp"
+      ];
+      layer.innerHTML = "";
+      photoFiles.forEach((src, index) => {
+        const card = document.createElement("div");
+        card.className = "photo-float";
+        card.style.left = `${4 + (index * 17) % 88}%`;
+        card.style.top = `${8 + (index * 23) % 72}%`;
+        card.style.setProperty("--rotation", `${-14 + Math.random() * 28}deg`);
+        card.style.setProperty("--duration", `${18 + Math.random() * 16}s`);
+        card.style.setProperty("--dx", `${-35 + Math.random() * 70}px`);
+        card.style.setProperty("--dy", `${-45 + Math.random() * 90}px`);
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Наше воспоминание";
+        img.onerror = () => card.remove();
+        card.appendChild(img);
+        layer.appendChild(card);
+      });
+    }
+
+    document.querySelector('[data-next="letter"]').addEventListener("click", () => {
+      startPhotoFloaters();
+      showScreen("letter");
+    });
+    document.querySelector('[data-next="final"]').addEventListener("click", () => showScreen("final"));
+
+    document.getElementById("reveal-location").addEventListener("click", () => {
+      document.getElementById("location-card").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
